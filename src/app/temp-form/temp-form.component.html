@@ -1,0 +1,40 @@
+<!-- לתוך משתנה וכך נוכל לבדוק האם הטופס תקין ngForm נכניס את -->
+<form #myForm="ngForm" (ngSubmit)="addUser(myForm)">
+    <mat-form-field class="full-width">
+        <mat-label>username</mat-label>
+        <input matInput placeholder="your user name" [(ngModel)]="newUser.username" name="username" required>
+    </mat-form-field>
+    @let uname = myForm.controls['username'];
+    @if (uname?.touched && uname?.errors){
+    <p>username is required</p>
+    }
+    <mat-form-field class="full-width">
+        <mat-label>email</mat-label>
+        <input type="email" matInput placeholder="exmpale@gmail.com" [(ngModel)]="newUser.email" name="mail">
+    </mat-form-field>
+    <mat-form-field class="full-width">
+        <mat-label>password</mat-label>
+        <input type="password" matInput placeholder="strong password" [(ngModel)]="newUser.password" name="pass"
+            [minlength]="5">
+    </mat-form-field>
+    <mat-form-field class="full-width">
+        <mat-label>born date</mat-label>
+        <input matInput [matDatepicker]="picker" name="bornDate">
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field class="full-width">
+        <mat-label>height</mat-label>
+        <input type="number" matInput placeholder="your height" #heightM="ngModel" [(ngModel)]="newUser.height"
+            name="height" [min]="1" [max]="2">
+    </mat-form-field>
+    @if (heightM?.touched && heightM?.errors?.['min']){
+    <p>min error</p>
+    }
+    @if (heightM?.touched && heightM?.getError('max')){
+    <p>max is {{heightM?.getError('max').max}}</p>
+    }
+    <!-- <button matButton [disabled]="!myForm.valid">Add User</button> -->
+    <button matButton>Add User</button>
+</form>

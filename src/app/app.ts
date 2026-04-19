@@ -1,11 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { TempFormComponent } from "./temp-form/temp-form.component";
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [TempFormComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
-  protected readonly title = signal('lesson6');
-}
+export class App {}
