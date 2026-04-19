@@ -1,0 +1,40 @@
+<!-- לתוך משתנה וכך נוכל לבדוק האם הטופס תקין ngForm נכניס את -->
+<form [formGroup]="userForm" (ngSubmit)="addUser()">
+    <mat-form-field class="full-width">
+        <mat-label>username</mat-label>
+        <input matInput placeholder="your user name" name="username" formControlName="username">
+        @let uname = userForm.controls['username'];
+    </mat-form-field>
+    @if (uname?.touched && uname?.errors){
+    <p>username is required</p>
+    }
+    <mat-form-field class="full-width">
+        <mat-label>email</mat-label>
+        <input type="email" matInput placeholder="example@gmail.com" name="mail" formControlName="email">
+    </mat-form-field>
+    <div formGroupName="passwordG">
+        <mat-form-field class="full-width">
+            <mat-label>password</mat-label>
+            <input type="password" matInput placeholder="strong password" name="pass"
+                formControlName="password">
+        </mat-form-field>
+        <mat-form-field class="full-width">
+            <mat-label>confirm password</mat-label>
+            <input type="confirmPassword" matInput placeholder="confirm password" name="con-pass"
+                formControlName="confirmPassword">
+        </mat-form-field>
+    </div>
+    <mat-form-field class="full-width">
+        <mat-label>born date</mat-label>
+        <input matInput [matDatepicker]="picker" name="bornDate" formControlName="bornDate">
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field class="full-width">
+        <mat-label>height</mat-label>
+        <input type="number" matInput placeholder="your height" name="height" formControlName="height">
+    </mat-form-field>
+    <!-- @for (ch of userForm.controls?.['children']; track $index) {} -->
+    <button matButton [disabled]="userForm.invalid">Add User</button>
+</form>

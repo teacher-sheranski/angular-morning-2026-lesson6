@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { TempFormComponent } from "./temp-form/temp-form.component";
+import { ReactiveFormComponent } from "./reactive-form/reactive-form.component";
 
 @Component({
   selector: 'app-root',
-  imports: [TempFormComponent],
+  imports: [ReactiveFormComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

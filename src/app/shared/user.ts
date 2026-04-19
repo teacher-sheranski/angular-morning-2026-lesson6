@@ -4,4 +4,5 @@ export interface User {
     password: string;
     height: number;
     bornDate: Date;
+    children?: [{ name: string, age: number, id: string }]
 }
